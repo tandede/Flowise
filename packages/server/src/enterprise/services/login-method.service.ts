@@ -120,7 +120,7 @@ export class LoginMethodService {
             newLoginMethod = await this.saveLoginMethod(newLoginMethod, queryRunner)
             await queryRunner.commitTransaction()
         } catch (error) {
-            if (queryRunner && !queryRunner.isTransactionActive) await queryRunner.rollbackTransaction()
+            if (queryRunner?.isTransactionActive) await queryRunner.rollbackTransaction()
             throw error
         } finally {
             if (queryRunner && !queryRunner.isReleased) await queryRunner.release()
